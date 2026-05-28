@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerion-wallet-recovery"
+version = "1.0.0"
+description = "Offline recovery toolkit: BIP39 format validation and batch scanning of wallet backups and keys."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["zerion wallet recovery", "bip39", "wallet backup"]
+dependencies = []
+
+[project.scripts]
+zerion-wallet-recovery = "zerionwallet.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
