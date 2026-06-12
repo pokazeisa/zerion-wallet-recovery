@@ -7,3 +7,12 @@ as a file path so the toolkit stays small and auditable.
 
 from __future__ import annotations
 
+import hashlib
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Iterable, List, Optional, Sequence
+
+VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
+MNEMONIC_SPLIT = re.compile(r"[\s,]+")
+
