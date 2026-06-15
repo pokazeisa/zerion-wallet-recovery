@@ -9,3 +9,13 @@ from typing import List, Optional, Sequence
 
 from .recovery import BackupScanner, Bip39Validator, ScanResult
 
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="zerion-wallet-recovery",
+        description="Offline BIP39 validation and batch scanning of wallet backups.",
+    )
+    parser.add_argument(
+        "wordlist",
+        type=Path,
+        help="path to a BIP39 wordlist file (one word per line)",
