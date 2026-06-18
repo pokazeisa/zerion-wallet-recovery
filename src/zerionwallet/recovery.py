@@ -16,3 +16,12 @@ from typing import Iterable, List, Optional, Sequence
 VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
 MNEMONIC_SPLIT = re.compile(r"[\s,]+")
 
+
+class WordlistError(ValueError):
+    """Raised when a supplied BIP39 wordlist file cannot be used."""
+
+
+class Bip39Validator:
+    """Validate BIP39 mnemonic *format* (word count, wordlist, checksum)."""
+
+    def __init__(self, words: Sequence[str]) -> None:
