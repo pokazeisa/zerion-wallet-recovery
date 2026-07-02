@@ -1,0 +1,7 @@
+# Example configuration for zerion-wallet-recovery
+# All fields are optional; defaults shown.
+wordlist: ./wordlist.txt
+backups:
+  - ./backups
+only_valid: false
+min_words: 12
