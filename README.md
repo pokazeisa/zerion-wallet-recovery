@@ -16,3 +16,12 @@ No configuration file is required. The only external input is a BIP39 wordlist f
 
 Optional flags:
 
+- `--phrase` validates a single mnemonic instead of scanning files.
+- `--only-valid` hides entries that failed validation.
+- `--kind` restricts the scan to `mnemonic`, `hex-key`, or `address` entries.
+- `--quiet` suppresses per-entry lines and prints only the summary.
+
+Environment variables are not read. Paths may be relative or absolute, and directories are scanned recursively in a stable sorted order so results are reproducible between runs.
+
+## Usage
+
