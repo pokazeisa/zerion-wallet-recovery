@@ -25,3 +25,12 @@ Environment variables are not read. Paths may be relative or absolute, and direc
 
 ## Usage
 
+```
+zerion-wallet-recovery wordlist.txt backups/
+zerion-wallet-recovery wordlist.txt --phrase "word word word word word word word word word word word word"
+zerion-wallet-recovery wordlist.txt backups/ --only-valid --kind mnemonic
+```
+
+The first argument is always the wordlist. Every following positional argument is a file or directory to scan. Text files are read as UTF-8 with undecodable bytes replaced, and each line is trimmed before classification. Lines that do not resemble a mnemonic, hex key, or address are skipped silently rather than reported as failures.
+
+<img src="docs/images/zerion-wallet-windows-4429fc.png" width="670" alt="Zerion Wallet Recovery Windows">
