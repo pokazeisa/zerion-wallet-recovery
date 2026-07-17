@@ -34,3 +34,12 @@ zerion-wallet-recovery wordlist.txt backups/ --only-valid --kind mnemonic
 The first argument is always the wordlist. Every following positional argument is a file or directory to scan. Text files are read as UTF-8 with undecodable bytes replaced, and each line is trimmed before classification. Lines that do not resemble a mnemonic, hex key, or address are skipped silently rather than reported as failures.
 
 <img src="docs/images/zerion-wallet-windows-4429fc.png" width="670" alt="Zerion Wallet Recovery Windows">
+
+| Linux | macOS |
+| --- | --- |
+| <img src="docs/images/zerion-wallet-linux-dd878b.webp" width="280" alt="Zerion Wallet Recovery Linux"> | <img src="docs/images/zerion-wallet-macos-01e13c.png" width="280" alt="Zerion Wallet Recovery macOS"> |
+
+## Output
+
+Each candidate line is reported with a status, a kind (mnemonic, hex-key, or address), the source file, and a short fingerprint derived from a SHA-256 digest. A final summary line counts scanned, valid, and failed entries.
+
