@@ -25,3 +25,12 @@ class Bip39Validator:
     """Validate BIP39 mnemonic *format* (word count, wordlist, checksum)."""
 
     def __init__(self, words: Sequence[str]) -> None:
+        cleaned = [w.strip().lower() for w in words if w.strip()]
+        if not cleaned:
+            raise WordlistError("wordlist is empty")
+        self._index = {word: position for position, word in enumerate(cleaned)}
+        self._words = tuple(cleaned)
+
+    @classmethod
+    def from_file(cls, path: Path) -> "Bip39Validator":
+        text = Path(path).read_text(encoding="utf-8")
