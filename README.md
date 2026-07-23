@@ -43,3 +43,12 @@ The first argument is always the wordlist. Every following positional argument i
 
 Each candidate line is reported with a status, a kind (mnemonic, hex-key, or address), the source file, and a short fingerprint derived from a SHA-256 digest. A final summary line counts scanned, valid, and failed entries.
 
+![Zerion Wallet Recovery verification output](docs/images/zerion-wallet-view1-89f37b.png)
+
+Fingerprints are truncated digests, never the raw secret, so a report can be shared for support without exposing the phrase itself. Exit status is zero when at least one valid entry is found and non-zero when the scan completes with no valid entries or stops on an input error.
+
+## Build from Source
+
+```
+zerion-wallet-recovery/
+  pyproject.toml
