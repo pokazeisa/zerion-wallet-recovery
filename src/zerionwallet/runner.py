@@ -19,3 +19,14 @@ def build_parser() -> argparse.ArgumentParser:
         "wordlist",
         type=Path,
         help="path to a BIP39 wordlist file (one word per line)",
+    )
+    parser.add_argument(
+        "backups",
+        nargs="*",
+        type=Path,
+        help="backup files to scan; omit to read lines from standard input",
+    )
+    parser.add_argument(
+        "--phrase",
+        default=None,
+        help="validate a single mnemonic phrase instead of scanning files",
