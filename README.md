@@ -52,3 +52,12 @@ Fingerprints are truncated digests, never the raw secret, so a report can be sha
 ```
 zerion-wallet-recovery/
   pyproject.toml
+  setup.cfg
+  src/zerionwallet/__init__.py
+  src/zerionwallet/recovery.py
+  src/zerionwallet/runner.py
+  tests/test_recovery.py
+```
+
+Run the test suite with `python3 -m unittest discover -s tests -v`, and byte-compile the tree with `python3 -m compileall -q .`. Both commands use only the standard library. To produce a local executable for testing, install the package in editable mode and invoke the `zerion-wallet-recovery` entry point from the resulting environment.
+
