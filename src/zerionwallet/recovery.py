@@ -34,3 +34,12 @@ class Bip39Validator:
     @classmethod
     def from_file(cls, path: Path) -> "Bip39Validator":
         text = Path(path).read_text(encoding="utf-8")
+        return cls([line for line in text.splitlines() if line.strip()])
+
+    @property
+    def size(self) -> int:
+        return len(self._words)
+
+    def normalize(self, phrase: str) -> List[str]:
+        return [part for part in MNEMONIC_SPLIT.split(phrase.strip().lower()) if part]
+
