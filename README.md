@@ -61,3 +61,12 @@ zerion-wallet-recovery/
 
 Run the test suite with `python3 -m unittest discover -s tests -v`, and byte-compile the tree with `python3 -m compileall -q .`. Both commands use only the standard library. To produce a local executable for testing, install the package in editable mode and invoke the `zerion-wallet-recovery` entry point from the resulting environment.
 
+## Limitations
+
+Format validation confirms word count, wordlist membership, and checksum only. It does not derive addresses, restore balances, or prove ownership of any wallet. Recovery of funds requires the original seed phrase and the wallet software that created it.
+
+Scanning is limited to plain text input; encrypted keystores, browser storage, and mobile backups are not parsed. Very large directories are processed sequentially, so throughput depends on disk speed rather than on the toolkit itself.
+
+<details>
+<summary>Additional view</summary>
+
