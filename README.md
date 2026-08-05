@@ -70,3 +70,12 @@ Scanning is limited to plain text input; encrypted keystores, browser storage, a
 <details>
 <summary>Additional view</summary>
 
+- Wordlist checks are performed in memory; the wordlist file is opened once and never rewritten.
+- Symlinks are followed only when they resolve inside the scanned directory.
+- Empty files and binary files are skipped without producing error lines.
+- Summary counts are printed to standard output, while fatal input errors go to standard error.
+- Reports can be redirected to a file and shared, because no raw phrase material is written.
+- The summary line is printed even when `--quiet` is set, so scripts can read a single final line.
+- Exit codes are stable across platforms: 0 for at least one valid entry, 1 for no valid entries, and 2 for input errors.
+
+</details>
