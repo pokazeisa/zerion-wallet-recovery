@@ -43,3 +43,12 @@ class Bip39Validator:
     def normalize(self, phrase: str) -> List[str]:
         return [part for part in MNEMONIC_SPLIT.split(phrase.strip().lower()) if part]
 
+    def unknown_words(self, phrase: str) -> List[str]:
+        return [word for word in self.normalize(phrase) if word not in self._index]
+
+    def checksum_ok(self, words: Sequence[str]) -> bool:
+        if len(words) not in VALID_WORD_COUNTS:
+            return False
+        try:
+            positions = [self._index[word] for word in words]
+        except KeyError:
