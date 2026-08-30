@@ -30,3 +30,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--phrase",
         default=None,
         help="validate a single mnemonic phrase instead of scanning files",
+    )
+    parser.add_argument(
+        "--only-valid",
+        action="store_true",
+        help="print only entries that passed validation",
+    )
+    return parser
+
+
+def collect_results(args: argparse.Namespace, validator: Bip39Validator) -> List[ScanResult]:
