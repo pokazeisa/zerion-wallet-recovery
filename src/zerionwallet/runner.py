@@ -40,3 +40,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def collect_results(args: argparse.Namespace, validator: Bip39Validator) -> List[ScanResult]:
+    if args.phrase is not None:
+        report = validator.validate(args.phrase)
+        return [
+            ScanResult(
+                source="phrase",
+                kind="mnemonic",
+                valid=report.valid,
+                detail=report.summary(),
+            )
+        ]
+    scanner = BackupScanner(validator)
