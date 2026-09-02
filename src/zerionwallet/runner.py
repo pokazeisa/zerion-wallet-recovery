@@ -51,3 +51,14 @@ def collect_results(args: argparse.Namespace, validator: Bip39Validator) -> List
             )
         ]
     scanner = BackupScanner(validator)
+    if args.backups:
+        return scanner.scan_paths(args.backups)
+    text = sys.stdin.read() if not sys.stdin.isatty() else ""
+    return scanner.scan_text("stdin", text)
+
+
+def format_report(results: Sequence[ScanResult]) -> str:
+    if not results:
+        return "no candidate wallet material found"
+    lines = [result.as_line() for result in results]
+    ok = sum(1 for result in results if result.valid)
