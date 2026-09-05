@@ -52,3 +52,12 @@ class Bip39Validator:
         try:
             positions = [self._index[word] for word in words]
         except KeyError:
+            return False
+        bits = "".join(format(position, "011b") for position in positions)
+        entropy_bits = len(bits) - len(bits) // 33
+        entropy = int(bits[:entropy_bits], 2).to_bytes(entropy_bits // 8, "big")
+        digest = hashlib.sha256(entropy).digest()
+        expected = format(digest[0], "08b")[: len(bits) - entropy_bits]
+        return bits[entropy_bits:] == expected
+
+    def validate(self, phrase: str) -> "MnemonicReport":
