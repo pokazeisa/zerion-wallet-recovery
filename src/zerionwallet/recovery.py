@@ -61,3 +61,12 @@ class Bip39Validator:
         return bits[entropy_bits:] == expected
 
     def validate(self, phrase: str) -> "MnemonicReport":
+        words = self.normalize(phrase)
+        unknown = [word for word in words if word not in self._index]
+        count_ok = len(words) in VALID_WORD_COUNTS
+        checksum_ok = count_ok and not unknown and self.checksum_ok(words)
+        return MnemonicReport(
+            word_count=len(words),
+            unknown_words=unknown,
+            count_ok=count_ok,
+            checksum_ok=checksum_ok,
