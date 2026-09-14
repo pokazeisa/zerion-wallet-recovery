@@ -62,3 +62,13 @@ def format_report(results: Sequence[ScanResult]) -> str:
         return "no candidate wallet material found"
     lines = [result.as_line() for result in results]
     ok = sum(1 for result in results if result.valid)
+    lines.append(f"scanned={len(results)} valid={ok} failed={len(results) - ok}")
+    return "\n".join(lines)
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        validator = Bip39Validator.from_file(args.wordlist)
+    except (OSError, ValueError) as exc:
