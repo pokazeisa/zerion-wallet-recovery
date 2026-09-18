@@ -70,3 +70,12 @@ class Bip39Validator:
             unknown_words=unknown,
             count_ok=count_ok,
             checksum_ok=checksum_ok,
+        )
+
+
+@dataclass(frozen=True)
+class MnemonicReport:
+    word_count: int
+    unknown_words: List[str]
+    count_ok: bool
+    checksum_ok: bool
