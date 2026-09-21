@@ -79,3 +79,12 @@ class MnemonicReport:
     unknown_words: List[str]
     count_ok: bool
     checksum_ok: bool
+
+    @property
+    def valid(self) -> bool:
+        return self.count_ok and not self.unknown_words and self.checksum_ok
+
+    def summary(self) -> str:
+        if self.valid:
+            return f"valid mnemonic ({self.word_count} words)"
+        if not self.count_ok:
