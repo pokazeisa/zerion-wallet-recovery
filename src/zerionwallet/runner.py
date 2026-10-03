@@ -72,3 +72,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         validator = Bip39Validator.from_file(args.wordlist)
     except (OSError, ValueError) as exc:
+        print(f"error: cannot load wordlist: {exc}", file=sys.stderr)
+        return 2
+    results = collect_results(args, validator)
+    if args.only_valid:
+        results = [result for result in results if result.valid]
+    print(format_report(results))
+    return 0 if all(result.valid for result in results) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
