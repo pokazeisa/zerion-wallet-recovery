@@ -88,3 +88,12 @@ class MnemonicReport:
         if self.valid:
             return f"valid mnemonic ({self.word_count} words)"
         if not self.count_ok:
+            return f"invalid word count: {self.word_count}"
+        if self.unknown_words:
+            return "unknown words: " + ", ".join(self.unknown_words[:4])
+        return "invalid checksum"
+
+
+@dataclass
+class ScanResult:
+    source: str
