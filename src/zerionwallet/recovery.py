@@ -97,3 +97,12 @@ class MnemonicReport:
 @dataclass
 class ScanResult:
     source: str
+    kind: str
+    valid: bool
+    detail: str
+    fingerprint: str = ""
+    extra: dict = field(default_factory=dict)
+
+    def as_line(self) -> str:
+        status = "OK" if self.valid else "FAIL"
+        return f"{status}\t{self.kind}\t{self.source}\t{self.detail}"
