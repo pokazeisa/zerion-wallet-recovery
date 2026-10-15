@@ -26,3 +26,13 @@ def build_valid_phrase(words, entropy_bytes):
 
 
 class Bip39ValidatorTests(unittest.TestCase):
+    def setUp(self):
+        self.validator = Bip39Validator(SAMPLE_WORDS)
+
+    def test_accepts_checksum_valid_mnemonic(self):
+        phrase = build_valid_phrase(SAMPLE_WORDS, bytes(16))
+        report = self.validator.validate(phrase)
+        self.assertTrue(report.valid, report.summary())
+        self.assertEqual(report.word_count, 12)
+
+    def test_rejects_bad_checksum_and_unknown_words(self):
