@@ -17,3 +17,12 @@ SAMPLE_WORDS = [
 ]
 
 
+def build_valid_phrase(words, entropy_bytes):
+    """Derive a checksum-correct mnemonic from entropy using the sample list."""
+    digest = hashlib.sha256(entropy_bytes).digest()
+    bits = "".join(format(byte, "08b") for byte in entropy_bytes)
+    bits += format(digest[0], "08b")[: len(entropy_bytes) * 8 // 32]
+    return " ".join(words[int(bits[i : i + 11], 2)] for i in range(0, len(bits), 11))
+
+
+class Bip39ValidatorTests(unittest.TestCase):
