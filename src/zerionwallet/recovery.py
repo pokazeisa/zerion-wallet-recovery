@@ -106,3 +106,12 @@ class ScanResult:
     def as_line(self) -> str:
         status = "OK" if self.valid else "FAIL"
         return f"{status}\t{self.kind}\t{self.source}\t{self.detail}"
+
+
+class BackupScanner:
+    """Batch-scan wallet backup files for mnemonics, keys and address lines."""
+
+    MNEMONIC_HINT = re.compile(r"^[a-z]+(?:[\s,]+[a-z]+){11,23}$")
+    HEX_KEY = re.compile(r"^[0-9a-fA-F]{64}$")
+    ADDRESS = re.compile(r"^0x[0-9a-fA-F]{40}$")
+
