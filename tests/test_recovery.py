@@ -36,3 +36,12 @@ class Bip39ValidatorTests(unittest.TestCase):
         self.assertEqual(report.word_count, 12)
 
     def test_rejects_bad_checksum_and_unknown_words(self):
+        phrase = build_valid_phrase(SAMPLE_WORDS, bytes(16))
+        words = phrase.split()
+        words[-1] = "ability" if words[-1] != "ability" else "abandon"
+        report = self.validator.validate(" ".join(words))
+        self.assertFalse(report.valid)
+        self.assertIn("checksum", report.summary())
+
+        unknown = self.validator.validate("abandon " * 11 + "zzzz")
+        self.assertFalse(unknown.valid)
