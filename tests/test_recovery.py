@@ -45,3 +45,13 @@ class Bip39ValidatorTests(unittest.TestCase):
 
         unknown = self.validator.validate("abandon " * 11 + "zzzz")
         self.assertFalse(unknown.valid)
+        self.assertEqual(unknown.unknown_words, ["zzzz"])
+
+
+class BackupScannerTests(unittest.TestCase):
+    def setUp(self):
+        self.validator = Bip39Validator(SAMPLE_WORDS)
+        self.scanner = BackupScanner(self.validator)
+
+    def test_scans_mixed_backup_file(self):
+        phrase = build_valid_phrase(SAMPLE_WORDS, bytes(16))
