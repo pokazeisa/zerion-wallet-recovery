@@ -115,3 +115,12 @@ class BackupScanner:
     HEX_KEY = re.compile(r"^[0-9a-fA-F]{64}$")
     ADDRESS = re.compile(r"^0x[0-9a-fA-F]{40}$")
 
+    def __init__(self, validator: Bip39Validator, min_words: int = 12) -> None:
+        self.validator = validator
+        self.min_words = min_words
+
+    def classify(self, line: str) -> Optional[str]:
+        stripped = line.strip()
+        if not stripped:
+            return None
+        if self.MNEMONIC_HINT.match(stripped.lower()):
