@@ -55,3 +55,12 @@ class BackupScannerTests(unittest.TestCase):
 
     def test_scans_mixed_backup_file(self):
         phrase = build_valid_phrase(SAMPLE_WORDS, bytes(16))
+        hex_key = hashlib.sha256(b"backup-sample").hexdigest()
+        address = "0x" + "a" * 40
+        content = "\n".join([
+            "# wallet backup",
+            phrase,
+            hex_key,
+            address,
+            "not wallet material",
+        ])
