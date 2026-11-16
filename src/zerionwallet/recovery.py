@@ -124,3 +124,12 @@ class BackupScanner:
         if not stripped:
             return None
         if self.MNEMONIC_HINT.match(stripped.lower()):
+            return "mnemonic"
+        if self.HEX_KEY.match(stripped):
+            return "hex-key"
+        if self.ADDRESS.match(stripped):
+            return "address"
+        return None
+
+    def fingerprint(self, value: str) -> str:
+        digest = hashlib.sha256(value.strip().lower().encode("utf-8")).hexdigest()
