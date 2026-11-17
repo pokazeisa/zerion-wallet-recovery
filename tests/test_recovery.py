@@ -64,3 +64,13 @@ class BackupScannerTests(unittest.TestCase):
             address,
             "not wallet material",
         ])
+        with tempfile.TemporaryDirectory() as tmp:
+            backup = Path(tmp) / "backup.txt"
+            backup.write_text(content, encoding="utf-8")
+            results = self.scanner.scan_paths([backup])
+
+        kinds = [result.kind for result in results]
+        self.assertEqual(kinds, ["mnemonic", "hex-key", "address"])
+        self.assertTrue(all(result.valid for result in results))
+        self.assertEqual(len(results[0].fingerprint), 12)
+
