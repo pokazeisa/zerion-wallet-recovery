@@ -133,3 +133,12 @@ class BackupScanner:
 
     def fingerprint(self, value: str) -> str:
         digest = hashlib.sha256(value.strip().lower().encode("utf-8")).hexdigest()
+        return digest[:12]
+
+    def scan_line(self, source: str, line: str) -> Optional[ScanResult]:
+        kind = self.classify(line)
+        if kind is None:
+            return None
+        stripped = line.strip()
+        if kind == "mnemonic":
+            report = self.validator.validate(stripped)
