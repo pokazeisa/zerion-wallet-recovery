@@ -142,3 +142,12 @@ class BackupScanner:
         stripped = line.strip()
         if kind == "mnemonic":
             report = self.validator.validate(stripped)
+            return ScanResult(
+                source=source,
+                kind=kind,
+                valid=report.valid,
+                detail=report.summary(),
+                fingerprint=self.fingerprint(stripped),
+                extra={"word_count": report.word_count},
+            )
+        if kind == "hex-key":
