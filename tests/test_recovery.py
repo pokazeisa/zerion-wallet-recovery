@@ -74,3 +74,12 @@ class BackupScannerTests(unittest.TestCase):
         self.assertTrue(all(result.valid for result in results))
         self.assertEqual(len(results[0].fingerprint), 12)
 
+    def test_flags_invalid_mnemonic_line(self):
+        results = self.scanner.scan_text("inline", "abandon " * 11 + "zzzz")
+        self.assertEqual(len(results), 1)
+        self.assertFalse(results[0].valid)
+        self.assertIn("unknown words", results[0].detail)
+
+
+if __name__ == "__main__":
+    unittest.main()
