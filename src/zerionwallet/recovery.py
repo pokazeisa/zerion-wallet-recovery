@@ -151,3 +151,12 @@ class BackupScanner:
                 extra={"word_count": report.word_count},
             )
         if kind == "hex-key":
+            return ScanResult(
+                source=source,
+                kind=kind,
+                valid=True,
+                detail="64 hex characters",
+                fingerprint=self.fingerprint(stripped),
+            )
+        return ScanResult(
+            source=source,
