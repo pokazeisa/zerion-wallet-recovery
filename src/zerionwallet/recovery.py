@@ -160,3 +160,12 @@ class BackupScanner:
             )
         return ScanResult(
             source=source,
+            kind=kind,
+            valid=True,
+            detail="address format",
+            fingerprint=self.fingerprint(stripped),
+        )
+
+    def scan_text(self, source: str, text: str) -> List[ScanResult]:
+        results: List[ScanResult] = []
+        for line in text.splitlines():
