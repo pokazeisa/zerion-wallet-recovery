@@ -169,3 +169,12 @@ class BackupScanner:
     def scan_text(self, source: str, text: str) -> List[ScanResult]:
         results: List[ScanResult] = []
         for line in text.splitlines():
+            result = self.scan_line(source, line)
+            if result is not None:
+                results.append(result)
+        return results
+
+    def scan_paths(self, paths: Iterable[Path]) -> List[ScanResult]:
+        results: List[ScanResult] = []
+        for path in paths:
+            target = Path(path)
