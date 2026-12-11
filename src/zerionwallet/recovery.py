@@ -178,3 +178,12 @@ class BackupScanner:
         results: List[ScanResult] = []
         for path in paths:
             target = Path(path)
+            if not target.is_file():
+                results.append(
+                    ScanResult(
+                        source=str(target),
+                        kind="file",
+                        valid=False,
+                        detail="not a readable file",
+                    )
+                )
