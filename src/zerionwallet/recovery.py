@@ -187,3 +187,12 @@ class BackupScanner:
                         detail="not a readable file",
                     )
                 )
+                continue
+            text = target.read_text(encoding="utf-8", errors="replace")
+            results.extend(self.scan_text(str(target), text))
+        return results
+
+
+def load_wordlist(path: Path) -> Bip39Validator:
+    """Load a BIP39 wordlist from a file path and return a validator."""
+    return Bip39Validator.from_file(path)
